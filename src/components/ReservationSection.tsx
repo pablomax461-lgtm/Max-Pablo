@@ -153,48 +153,48 @@ export function ReservationSection({
     : '';
 
   return (
-    <section id="reserve" className="border-t border-[#E5DDD3] bg-[#FAF8F5] py-20 lg:py-24">
+    <section id="reserve" className="border-t border-[#E5DDD0] bg-[#FBF9F5] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Direct Hospitality Desk */}
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-[#991B1B]">
-              04. Reservations &amp; Direct Rates
+            <p className="text-xs font-semibold tracking-wider text-[#9A743B]">
+              04 · Reservations &amp; Direct Rates
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#171412] text-balance sm:text-4xl">
-              Book a Table, VIP Lounge, or Villa Stay
+            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#171310] text-balance sm:text-5xl">
+              Reserve a Table, VIP Lounge, or Suite
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#574E46]">
+            <p className="mt-4 text-base leading-relaxed text-[#5C5349]">
               Peak evening hours and matchdays fill quickly with up to a 15-minute wait for
               walk-ins. Reserve ahead for guaranteed seating, private dining, or same-day hotel
               check-in from 14:00.
             </p>
 
-            <div className="mt-8 space-y-4 border-t border-[#E5DDD3] pt-6">
+            <div className="mt-8 space-y-4 border-t border-[#DFD6C7] pt-6">
               <div>
-                <p className="text-xs font-medium text-[#574E46]">
-                  24/7 Reception &amp; Table Desk
+                <p className="text-xs font-medium text-[#5C5349]">
+                  24/7 Reception &amp; Concierge Desk
                 </p>
-                <div className="mt-2 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+                <div className="mt-2.5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                   <a
                     href={`tel:${settings.primaryPhoneDisplay.replace(/\s+/g, '')}`}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#171412] bg-white px-4 py-2.5 text-sm font-semibold tabular-nums text-[#171412] transition-colors hover:bg-[#171412] hover:text-white whitespace-nowrap"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-[#171310] bg-white px-4 py-2.5 text-sm font-semibold tabular-nums text-[#171310] transition-colors hover:bg-[#171310] hover:text-[#FBF9F5] whitespace-nowrap"
                   >
-                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#9A743B]" aria-hidden="true" />
                     <span>Call {settings.primaryPhoneDisplay}</span>
                   </a>
                   <a
                     href={`tel:${settings.secondaryPhoneDisplay.replace(/\s+/g, '')}`}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#D6CEC5] bg-white px-4 py-2.5 text-sm font-semibold tabular-nums text-[#171412] transition-colors hover:border-[#171412] whitespace-nowrap"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-[#DFD6C7] bg-white px-4 py-2.5 text-sm font-semibold tabular-nums text-[#171310] transition-colors hover:border-[#171310] whitespace-nowrap"
                   >
-                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#9A743B]" aria-hidden="true" />
                     <span>Call {settings.secondaryPhoneDisplay}</span>
                   </a>
                 </div>
               </div>
 
-              <div className="pt-2 text-sm text-[#574E46]">
-                <p className="font-medium text-[#171412]">Property Highlights</p>
+              <div className="pt-2 text-sm text-[#5C5349]">
+                <p className="font-medium text-[#171310]">Property Highlights</p>
                 <p className="mt-1">
                   Open 24 Hours · Hotel Check-in from 14:00 · Free Wi-Fi · Free Parking
                 </p>
@@ -203,12 +203,12 @@ export function ReservationSection({
           </div>
 
           {/* Right Column: Interactive Booking Form */}
-          <div className="rounded-xl border border-[#E5DDD3] bg-white p-6 sm:p-8 lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EFEAE2] pb-5">
+          <div className="rounded-lg border border-[#DFD6C7] bg-white p-6 sm:p-8 lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EFE9DF] pb-5">
               <div
                 role="tablist"
                 aria-label="Booking type"
-                className="inline-flex rounded-lg border border-[#E5DDD3] bg-[#F2EDE6] p-1"
+                className="inline-flex rounded-md border border-[#DFD6C7] bg-[#F3EFE8] p-1"
               >
                 <button
                   type="button"
@@ -218,10 +218,10 @@ export function ReservationSection({
                     onKindChange('table');
                     setSubmitted(null);
                   }}
-                  className={`min-h-[38px] rounded-md px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`min-h-[38px] rounded px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     selectedKind === 'table'
-                      ? 'bg-[#171412] text-white'
-                      : 'text-[#574E46] hover:text-[#171412]'
+                      ? 'bg-[#171310] text-[#FBF9F5]'
+                      : 'text-[#5C5349] hover:text-[#171310]'
                   }`}
                 >
                   Table / Skybar / VIP
@@ -234,16 +234,16 @@ export function ReservationSection({
                     onKindChange('room');
                     setSubmitted(null);
                   }}
-                  className={`min-h-[38px] rounded-md px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`min-h-[38px] rounded px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     selectedKind === 'room'
-                      ? 'bg-[#171412] text-white'
-                      : 'text-[#574E46] hover:text-[#171412]'
+                      ? 'bg-[#171310] text-[#FBF9F5]'
+                      : 'text-[#5C5349] hover:text-[#171310]'
                   }`}
                 >
-                  Room &amp; Nightly Rates
+                  Suite &amp; Nightly Rates
                 </button>
               </div>
-              <span className="text-xs font-medium text-[#574E46]">
+              <span className="text-xs font-medium text-[#9A743B]">
                 Immediate Guest Request
               </span>
             </div>
@@ -256,16 +256,16 @@ export function ReservationSection({
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#15803D]">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#15803D]">
                       Request Ready · Ref {submitted.referenceCode}
                     </p>
-                    <h3 className="mt-1 font-display text-2xl font-semibold text-[#171412]">
+                    <h3 className="mt-1 font-display text-3xl font-semibold text-[#171310]">
                       Asante, {submitted.fullName}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#574E46]">
-                      Your {submitted.kind === 'room' ? 'room availability inquiry' : 'table reservation'} for{' '}
-                      <strong className="text-[#171412]">{submitted.guests} guest(s)</strong> ({submitted.subject}) on{' '}
-                      <strong className="tabular-nums text-[#171412]">{submitted.checkInDate}</strong>
+                    <p className="mt-2 text-sm leading-relaxed text-[#5C5349]">
+                      Your {submitted.kind === 'room' ? 'suite availability inquiry' : 'table reservation'} for{' '}
+                      <strong className="text-[#171310]">{submitted.guests} guest(s)</strong> ({submitted.subject}) on{' '}
+                      <strong className="tabular-nums text-[#171310]">{submitted.checkInDate}</strong>
                       {submitted.kind === 'room'
                         ? ` to ${submitted.checkOutDate} (check-in from 14:00)`
                         : ` at ${arrivalTime}`}{' '}
@@ -280,20 +280,20 @@ export function ReservationSection({
                     href={`https://wa.me/254745230209?text=${whatsappText}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#991B1B] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#7F1D1D] whitespace-nowrap"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#8B1A1A] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#6B1212] whitespace-nowrap"
                   >
                     Message via WhatsApp
                   </a>
                   <a
                     href={`tel:${settings.primaryPhoneDisplay.replace(/\s+/g, '')}`}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#171412] px-5 py-2.5 text-sm font-medium text-[#171412] transition-colors hover:bg-[#171412] hover:text-white whitespace-nowrap"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#171310] px-5 py-2.5 text-sm font-medium text-[#171310] transition-colors hover:bg-[#171310] hover:text-white whitespace-nowrap"
                   >
                     Call {settings.primaryPhoneDisplay}
                   </a>
                   <button
                     type="button"
                     onClick={() => setSubmitted(null)}
-                    className="inline-flex min-h-[44px] items-center justify-center px-3 py-2 text-sm font-medium text-[#574E46] hover:text-[#171412] hover:underline"
+                    className="inline-flex min-h-[44px] items-center justify-center px-3 py-2 text-sm font-medium text-[#5C5349] hover:text-[#171310] hover:underline"
                   >
                     Edit Request
                   </button>
@@ -304,7 +304,7 @@ export function ReservationSection({
                 {errorMessage && (
                   <div
                     role="alert"
-                    className="rounded-lg border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#991B1B]"
+                    className="rounded-md border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#8B1A1A]"
                   >
                     Error: {errorMessage}
                   </div>
@@ -314,7 +314,7 @@ export function ReservationSection({
                   <div>
                     <label
                       htmlFor="guest-name"
-                      className="block text-xs font-semibold text-[#171412]"
+                      className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171310]"
                     >
                       Your Name
                     </label>
@@ -325,14 +325,14 @@ export function ReservationSection({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="e.g. Wanjiku Kamau"
-                      className="mt-1.5 w-full rounded-lg border border-[#D6CEC5] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#171412] placeholder:text-[#8C8277] focus:border-[#991B1B] focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#DFD6C7] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#171310] placeholder:text-[#8C8277] focus:border-[#9A743B] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="guest-phone"
-                      className="block text-xs font-semibold text-[#171412]"
+                      className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171310]"
                     >
                       Phone / WhatsApp Number
                     </label>
@@ -343,7 +343,7 @@ export function ReservationSection({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="e.g. 0745 230 209"
-                      className="mt-1.5 w-full rounded-lg border border-[#D6CEC5] bg-[#FAF8F5] px-3.5 py-2.5 text-sm tabular-nums text-[#171412] placeholder:text-[#8C8277] focus:border-[#991B1B] focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#DFD6C7] bg-[#FBF9F5] px-3.5 py-2.5 text-sm tabular-nums text-[#171310] placeholder:text-[#8C8277] focus:border-[#9A743B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -352,7 +352,7 @@ export function ReservationSection({
                   <div>
                     <label
                       htmlFor="booking-date"
-                      className="block text-xs font-semibold text-[#171412]"
+                      className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171310]"
                     >
                       {selectedKind === 'room' ? 'Check-In Date' : 'Date'}
                     </label>
@@ -362,7 +362,7 @@ export function ReservationSection({
                       value={checkInDate}
                       min={getTodayIso()}
                       onChange={(e) => setCheckInDate(e.target.value)}
-                      className="mt-1.5 w-full rounded-lg border border-[#D6CEC5] bg-[#FAF8F5] px-3.5 py-2.5 text-sm tabular-nums text-[#171412] focus:border-[#991B1B] focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#DFD6C7] bg-[#FBF9F5] px-3.5 py-2.5 text-sm tabular-nums text-[#171310] focus:border-[#9A743B] focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -370,7 +370,7 @@ export function ReservationSection({
                     <div>
                       <label
                         htmlFor="checkout-date"
-                        className="block text-xs font-semibold text-[#171412]"
+                        className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171310]"
                       >
                         Check-Out Date
                       </label>
@@ -380,14 +380,14 @@ export function ReservationSection({
                         value={checkOutDate}
                         min={checkInDate}
                         onChange={(e) => setCheckOutDate(e.target.value)}
-                        className="mt-1.5 w-full rounded-lg border border-[#D6CEC5] bg-[#FAF8F5] px-3.5 py-2.5 text-sm tabular-nums text-[#171412] focus:border-[#991B1B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-md border border-[#DFD6C7] bg-[#FBF9F5] px-3.5 py-2.5 text-sm tabular-nums text-[#171310] focus:border-[#9A743B] focus:bg-white focus:outline-none"
                       />
                     </div>
                   ) : (
                     <div>
                       <label
                         htmlFor="arrival-time"
-                        className="block text-xs font-semibold text-[#171412]"
+                        className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171310]"
                       >
                         Arrival Time
                       </label>
@@ -395,7 +395,7 @@ export function ReservationSection({
                         id="arrival-time"
                         value={arrivalTime}
                         onChange={(e) => setArrivalTime(e.target.value)}
-                        className="mt-1.5 w-full rounded-lg border border-[#D6CEC5] bg-[#FAF8F5] px-3.5 py-2.5 text-sm tabular-nums text-[#171412] focus:border-[#991B1B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-md border border-[#DFD6C7] bg-[#FBF9F5] px-3.5 py-2.5 text-sm tabular-nums text-[#171310] focus:border-[#9A743B] focus:bg-white focus:outline-none"
                       >
                         <option value="12:30">12:30 (Lunch)</option>
                         <option value="14:00">14:00 (Afternoon)</option>
@@ -410,7 +410,7 @@ export function ReservationSection({
                   <div>
                     <label
                       htmlFor="guest-count"
-                      className="block text-xs font-semibold text-[#171412]"
+                      className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171310]"
                     >
                       Guests
                     </label>
@@ -418,7 +418,7 @@ export function ReservationSection({
                       id="guest-count"
                       value={guests}
                       onChange={(e) => setGuests(e.target.value)}
-                      className="mt-1.5 w-full rounded-lg border border-[#D6CEC5] bg-[#FAF8F5] px-3.5 py-2.5 text-sm tabular-nums text-[#171412] focus:border-[#991B1B] focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#DFD6C7] bg-[#FBF9F5] px-3.5 py-2.5 text-sm tabular-nums text-[#171310] focus:border-[#9A743B] focus:bg-white focus:outline-none"
                     >
                       <option value="1">1 Guest</option>
                       <option value="2">2 Guests</option>
@@ -432,9 +432,9 @@ export function ReservationSection({
                 <div>
                   <label
                     htmlFor="booking-subject"
-                    className="block text-xs font-semibold text-[#171412]"
+                    className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171310]"
                   >
-                    {selectedKind === 'room' ? 'Preferred Room Type' : 'Seating / Experience'}
+                    {selectedKind === 'room' ? 'Preferred Suite Type' : 'Seating / Experience'}
                   </label>
                   <input
                     id="booking-subject"
@@ -446,14 +446,14 @@ export function ReservationSection({
                         ? 'e.g. Deluxe Villa Suite or Family Stay'
                         : 'e.g. 3rd Floor Skybar, Garden Patio, or Private Dining Room'
                     }
-                    className="mt-1.5 w-full rounded-lg border border-[#D6CEC5] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#171412] placeholder:text-[#8C8277] focus:border-[#991B1B] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#DFD6C7] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#171310] placeholder:text-[#8C8277] focus:border-[#9A743B] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="booking-notes"
-                    className="block text-xs font-semibold text-[#171412]"
+                    className="block text-xs font-semibold uppercase tracking-[0.08em] text-[#171310]"
                   >
                     Special Requests (Optional)
                   </label>
@@ -462,13 +462,13 @@ export function ReservationSection({
                     rows={2}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Pre-order Mbuzi Choma, birthday table setup, or late-night check-in..."
-                    className="mt-1.5 w-full rounded-lg border border-[#D6CEC5] bg-[#FAF8F5] px-3.5 py-2 text-sm text-[#171412] placeholder:text-[#8C8277] focus:border-[#991B1B] focus:bg-white focus:outline-none"
+                    placeholder="Pre-order Mbuzi Choma, celebration table setup, or late-night check-in..."
+                    className="mt-1.5 w-full rounded-md border border-[#DFD6C7] bg-[#FBF9F5] px-3.5 py-2 text-sm text-[#171310] placeholder:text-[#8C8277] focus:border-[#9A743B] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                  <span className="text-xs text-[#574E46]">
+                  <span className="text-xs text-[#5C5349]">
                     {selectedKind === 'room'
                       ? 'Hotel check-in begins at 14:00 · Free Wi-Fi & parking included'
                       : 'Open 24/7 · Walk-ins welcome · Advance tables held 20 mins'}
@@ -476,12 +476,12 @@ export function ReservationSection({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="min-h-[44px] rounded-lg bg-[#991B1B] px-6 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#7F1D1D] disabled:opacity-60 whitespace-nowrap shrink-0"
+                    className="min-h-[44px] rounded-md bg-[#8B1A1A] px-6 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#6B1212] disabled:opacity-60 whitespace-nowrap shrink-0"
                   >
                     {submitting
                       ? 'Submitting...'
                       : selectedKind === 'room'
-                        ? 'Request Room Rate'
+                        ? 'Request Suite Rate'
                         : 'Confirm Table Request'}
                   </button>
                 </div>

@@ -90,108 +90,116 @@ function RedSquareAppShell() {
   }
 
   return (
-    <div id="top" className="min-h-screen bg-[#FAF8F5] text-[#171412]">
+    <div id="top" className="min-h-screen bg-[#FBF9F5] text-[#171310]">
       <Header
         onReserveClick={() => scrollToReserve('table', 'Table or Room Reservation')}
         onOpenAdmin={switchToAdmin}
       />
 
       <main>
-        {/* Hero Section */}
-        <section className="bg-[#171412] text-[#FAF8F5]">
-          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-stretch">
+        {/* Obsidian & Gold Luxury Hotel Hero Section */}
+        <section className="bg-[#0C0A09] text-[#FBF9F5]">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-stretch">
               <div className="flex flex-col justify-between lg:col-span-5">
                 <div>
-                  <p className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-wide text-[#D6CEC5]">
+                  <p className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-wide text-[#CEC5B8]">
                     <span>{settings.addressLine}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-1 tabular-nums text-[#F59E0B]">
-                      <Star className="h-3.5 w-3.5 fill-[#F59E0B]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 tabular-nums text-[#DFBE87]">
+                      <Star className="h-3.5 w-3.5 fill-[#DFBE87]" aria-hidden="true" />
                       {settings.googleRating} ({settings.googleReviewCount} Google reviews)
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>Open 24 Hours</span>
                   </p>
 
-                  <h1 className="mt-5 font-display text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.08] tracking-tight text-white text-balance">
+                  <h1 className="mt-6 font-display text-[clamp(2.5rem,4.4vw,4.15rem)] font-semibold leading-[1.04] tracking-tight text-[#FBF9F5] text-balance">
                     {settings.heroTitle}
                   </h1>
 
-                  <p className="mt-5 max-w-xl text-base leading-relaxed text-[#D6CEC5]">
+                  <p className="mt-6 max-w-xl text-base leading-relaxed text-[#CEC5B8]">
                     {settings.heroSubtitle}
                   </p>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-4 pt-2">
+                <div className="mt-10 flex flex-wrap items-center gap-4 pt-2">
                   <button
                     type="button"
                     onClick={() => scrollToReserve('table', 'Restaurant / Skybar Table')}
-                    className="min-h-[46px] rounded-lg bg-[#991B1B] px-6 py-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#B91C1C] whitespace-nowrap shrink-0"
+                    className="min-h-[48px] rounded-md border border-[#A62424] bg-[#8B1A1A] px-7 py-3 text-sm font-medium tracking-wide text-white transition-colors duration-150 hover:bg-[#9E2020] whitespace-nowrap shrink-0"
                   >
-                    Book a Table or Room
+                    Book a Table or Stay
                   </button>
 
                   <a
                     href={`tel:${settings.primaryPhoneDisplay.replace(/\s+/g, '')}`}
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#3E3731] px-4 py-3 text-sm font-medium tabular-nums text-[#FAF8F5] transition-colors duration-150 hover:border-[#FAF8F5] whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-[48px] items-center gap-2.5 rounded-md border border-[#382F28] bg-[#161310] px-5 py-3 text-sm font-medium tabular-nums text-[#FBF9F5] transition-colors duration-150 hover:border-[#C59B5F] whitespace-nowrap shrink-0"
                   >
-                    <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#DFBE87]" aria-hidden="true" />
                     <span>{settings.primaryPhoneDisplay}</span>
                   </a>
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-[#2E2823] bg-[#211C19] lg:col-span-7">
+              <div className="overflow-hidden rounded-lg border border-[#2D2620] bg-[#161310] lg:col-span-7">
                 <div className="aspect-[16/9] w-full overflow-hidden lg:h-full">
                   <ResilientImage
                     src={VENUE_IMAGES.heroSkybar}
                     alt="Red Square Villas evening exterior along Kangundo Road in Nairobi with flags and lit terrace"
                     fallbackTitle="Red Square Villas · Kangundo Rd"
-                    className="h-full w-full object-cover object-[50%_51%]"
+                    className="h-full w-full object-cover object-[50%_51%] transition-transform duration-500 hover:scale-[1.015]"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Full-width 4-column hospitality overview strip */}
-            <dl className="mt-12 grid grid-cols-1 gap-6 border-t border-[#2E2823] pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Full-width 4-column luxury hospitality overview strip */}
+            <dl className="mt-14 grid grid-cols-1 gap-8 border-t border-[#2A231E] pt-9 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <dt className="text-xs font-medium text-[#A89E92]">Hours &amp; Check-In</dt>
-                <dd className="mt-1.5 font-display text-lg font-semibold text-white">
-                  Open 24/7 · Check-in 14:00
+                <dt className="text-xs font-medium tracking-wide text-[#DFBE87]">
+                  24/7 Concierge &amp; Check-In
+                </dt>
+                <dd className="mt-2 font-display text-2xl font-semibold text-[#FBF9F5]">
+                  Open 24 Hours · 14:00 Check-In
                 </dd>
-                <p className="mt-0.5 text-xs text-[#A89E92]">
+                <p className="mt-1 text-xs text-[#A99E90]">
                   Kitchen, bar &amp; reception open day and night
                 </p>
               </div>
 
               <div>
-                <dt className="text-xs font-medium text-[#A89E92]">Guest Rating</dt>
-                <dd className="mt-1.5 font-display text-lg font-semibold tabular-nums text-white">
+                <dt className="text-xs font-medium tracking-wide text-[#DFBE87]">
+                  Verified Hospitality
+                </dt>
+                <dd className="mt-2 font-display text-2xl font-semibold tabular-nums text-[#FBF9F5]">
                   {settings.googleRating} ★ · {settings.googleReviewCount} Reviews
                 </dd>
-                <p className="mt-0.5 text-xs text-[#A89E92]">
+                <p className="mt-1 text-xs text-[#A99E90]">
                   Praised for nightlife, dining, service &amp; parking
                 </p>
               </div>
 
               <div>
-                <dt className="text-xs font-medium text-[#A89E92]">Dining &amp; Nightlife</dt>
-                <dd className="mt-1.5 font-display text-lg font-semibold text-white">
-                  Choma, Skybar &amp; Rhumba
+                <dt className="text-xs font-medium tracking-wide text-[#DFBE87]">
+                  Dining &amp; Skybar
+                </dt>
+                <dd className="mt-2 font-display text-2xl font-semibold text-[#FBF9F5]">
+                  Choma, Rooftop &amp; Rhumba
                 </dd>
-                <p className="mt-0.5 text-xs text-[#A89E92]">
+                <p className="mt-1 text-xs text-[#A99E90]">
                   Mbuzi &amp; kuku choma, VIP lounges, live DJ &amp; football
                 </p>
               </div>
 
               <div>
-                <dt className="text-xs font-medium text-[#A89E92]">Stay &amp; Convenience</dt>
-                <dd className="mt-1.5 font-display text-lg font-semibold text-white">
-                  Free Wi-Fi &amp; Parking
+                <dt className="text-xs font-medium tracking-wide text-[#DFBE87]">
+                  Stay &amp; Arrival
+                </dt>
+                <dd className="mt-2 font-display text-2xl font-semibold text-[#FBF9F5]">
+                  Free Wi-Fi &amp; Private Parking
                 </dd>
-                <p className="mt-0.5 text-xs text-[#A89E92]">
+                <p className="mt-1 text-xs text-[#A99E90]">
                   Adjacent to Headquarters Villas, Kangundo Rd
                 </p>
               </div>

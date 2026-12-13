@@ -21,11 +21,11 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#231D1A] via-[#171412] to-[#3A1614] p-6 text-center text-[#F5EFE6] ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#181411] via-[#0C0A09] to-[#341212] p-6 text-center text-[#FBF9F5] ${className}`}
       >
-        <ImageOff className="mb-3 h-7 w-7 text-[#D97706] opacity-80" aria-hidden="true" />
+        <ImageOff className="mb-3 h-7 w-7 text-[#DFBE87] opacity-80" aria-hidden="true" />
         <p className="font-display text-lg font-medium tracking-tight">{fallbackTitle}</p>
-        <p className="mt-1 text-xs text-[#C7BDB1]">Red Square Villas · Kangundo Rd</p>
+        <p className="mt-1 text-xs text-[#CEC5B8]">Red Square Villas · Kangundo Rd</p>
       </div>
     );
   }
