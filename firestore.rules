@@ -1,0 +1,354 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmailKey(id) {
+      return id is string
+        && id.size() >= 5
+        && id.size() <= 128
+        && id.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedOwner() {
+      return isVerifiedEmail()
+        && request.auth.token.email.lower() == 'maxpablo342@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedOwner() || (
+        isVerifiedEmail()
+        && exists(/databases/$(database)/documents/adminsByEmail/$(request.auth.token.email.lower()))
+      );
+    }
+
+    function isValidVenueSettings(data) {
+      return data.keys().hasAll([
+          'name', 'shortTagline', 'heroTitle', 'heroSubtitle',
+          'addressLine', 'landmarkLine', 'hoursSummary',
+          'primaryPhoneDisplay', 'secondaryPhoneDisplay',
+          'primaryOwnerEmail', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'shortTagline', 'heroTitle', 'heroSubtitle',
+          'addressLine', 'landmarkLine', 'hoursSummary',
+          'primaryPhoneDisplay', 'secondaryPhoneDisplay',
+          'googleRating', 'googleReviewCount',
+          'primaryOwnerEmail', 'updatedBy', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.shortTagline is string && data.shortTagline.size() >= 2 && data.shortTagline.size() <= 160
+        && data.heroTitle is string && data.heroTitle.size() >= 2 && data.heroTitle.size() <= 140
+        && data.heroSubtitle is string && data.heroSubtitle.size() >= 2 && data.heroSubtitle.size() <= 500
+        && data.addressLine is string && data.addressLine.size() >= 2 && data.addressLine.size() <= 120
+        && data.landmarkLine is string && data.landmarkLine.size() >= 2 && data.landmarkLine.size() <= 200
+        && data.hoursSummary is string && data.hoursSummary.size() >= 2 && data.hoursSummary.size() <= 120
+        && data.primaryPhoneDisplay is string && data.primaryPhoneDisplay.size() >= 5 && data.primaryPhoneDisplay.size() <= 30
+        && data.secondaryPhoneDisplay is string && data.secondaryPhoneDisplay.size() >= 5 && data.secondaryPhoneDisplay.size() <= 30
+        && (!('googleRating' in data) || (data.googleRating is string && data.googleRating.size() <= 10))
+        && (!('googleReviewCount' in data) || (data.googleReviewCount is string && data.googleReviewCount.size() <= 20))
+        && data.primaryOwnerEmail is string && data.primaryOwnerEmail.size() >= 5 && data.primaryOwnerEmail.size() <= 128
+        && (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 128))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDiningItem(data) {
+      return data.keys().hasAll([
+          'name', 'category', 'categoryLabel', 'description',
+          'servingNote', 'available', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'category', 'categoryLabel', 'description',
+          'servingNote', 'priceKes', 'available', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.category in ['choma', 'kitchen', 'drinks']
+        && data.categoryLabel is string && data.categoryLabel.size() >= 2 && data.categoryLabel.size() <= 60
+        && data.description is string && data.description.size() >= 2 && data.description.size() <= 400
+        && data.servingNote is string && data.servingNote.size() >= 2 && data.servingNote.size() <= 120
+        && (!('priceKes' in data) || (data.priceKes is number && data.priceKes >= 0 && data.priceKes <= 1000000))
+        && data.available is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNightlifeEvent(data) {
+      return data.keys().hasAll([
+          'title', 'tag', 'tagLabel', 'cadence',
+          'description', 'space', 'active', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'tag', 'tagLabel', 'cadence',
+          'description', 'space', 'active', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.tag in ['rhumba', 'dj', 'sports']
+        && data.tagLabel is string && data.tagLabel.size() >= 2 && data.tagLabel.size() <= 40
+        && data.cadence is string && data.cadence.size() >= 2 && data.cadence.size() <= 80
+        && data.description is string && data.description.size() >= 2 && data.description.size() <= 400
+        && data.space is string && data.space.size() >= 2 && data.space.size() <= 80
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRoomTier(data) {
+      return data.keys().hasAll([
+          'name', 'occupancy', 'nightlyRateKes', 'availableRooms',
+          'highlights', 'description', 'checkInNote', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'occupancy', 'nightlyRateKes', 'availableRooms',
+          'highlights', 'description', 'checkInNote', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.occupancy is string && data.occupancy.size() >= 2 && data.occupancy.size() <= 80
+        && data.nightlyRateKes is number && data.nightlyRateKes >= 0 && data.nightlyRateKes <= 1000000
+        && data.availableRooms is number && data.availableRooms >= 0 && data.availableRooms <= 500
+        && data.highlights is list && data.highlights.size() >= 1 && data.highlights.size() <= 6
+        && data.highlights[0] is string && data.highlights[0].size() <= 100
+        && data.description is string && data.description.size() >= 2 && data.description.size() <= 400
+        && data.checkInNote is string && data.checkInNote.size() >= 2 && data.checkInNote.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReservation(data) {
+      return data.keys().hasAll([
+          'referenceCode', 'kind', 'fullName', 'phone',
+          'checkInDate', 'guests', 'subject', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceCode', 'kind', 'fullName', 'phone',
+          'checkInDate', 'checkOutDate', 'arrivalTime', 'guests',
+          'subject', 'notes', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.referenceCode is string && data.referenceCode.size() >= 5 && data.referenceCode.size() <= 24 && data.referenceCode.matches('^RSV-[0-9A-Z]{4,10}$')
+        && data.kind in ['table', 'room']
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 100
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30
+        && data.checkInDate is string && data.checkInDate.size() >= 4 && data.checkInDate.size() <= 20
+        && (!('checkOutDate' in data) || (data.checkOutDate is string && data.checkOutDate.size() <= 20))
+        && (!('arrivalTime' in data) || (data.arrivalTime is string && data.arrivalTime.size() <= 20))
+        && data.guests is string && data.guests.size() >= 1 && data.guests.size() <= 20
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 140
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
+        && data.status in ['pending', 'confirmed', 'seated_or_checked_in', 'cancelled']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminMember(data) {
+      return data.keys().hasAll([
+          'email', 'displayName', 'role', 'addedByEmail', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'email', 'displayName', 'role', 'addedByEmail', 'createdAt', 'updatedAt'
+        ])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.role in ['owner', 'manager']
+        && data.addedByEmail is string && data.addedByEmail.size() >= 5 && data.addedByEmail.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAccessRequest(data) {
+      return data.keys().hasAll([
+          'uid', 'email', 'fullName', 'requestedRole', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'email', 'fullName', 'phone', 'requestedRole', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 128
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 100
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 30))
+        && data.requestedRole in ['owner', 'manager']
+        && data.status in ['pending', 'approved', 'declined']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Public catalog: Venue Settings
+    match /venueSettings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(settingId)
+        && isValidVenueSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(settingId)
+        && isValidVenueSettings(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'shortTagline', 'heroTitle', 'heroSubtitle',
+          'addressLine', 'landmarkLine', 'hoursSummary',
+          'primaryPhoneDisplay', 'secondaryPhoneDisplay',
+          'googleRating', 'googleReviewCount',
+          'primaryOwnerEmail', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Public catalog: Dining Items
+    match /diningItems/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(itemId)
+        && isValidDiningItem(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(itemId)
+        && isValidDiningItem(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'category', 'categoryLabel', 'description',
+          'servingNote', 'priceKes', 'available', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    // Public catalog: Nightlife Events
+    match /nightlifeEvents/{eventId} {
+      allow get: if isValidId(eventId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(eventId)
+        && isValidNightlifeEvent(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(eventId)
+        && isValidNightlifeEvent(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'tag', 'tagLabel', 'cadence',
+          'description', 'space', 'active', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+
+    // Public catalog: Room Tiers
+    match /roomTiers/{roomId} {
+      allow get: if isValidId(roomId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(roomId)
+        && isValidRoomTier(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(roomId)
+        && isValidRoomTier(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'occupancy', 'nightlyRateKes', 'availableRooms',
+          'highlights', 'description', 'checkInNote', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(roomId);
+    }
+
+    // Private Guest PII: Reservations (public create as 'pending'; admin-only read/manage)
+    match /reservations/{reservationId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(reservationId)
+        && isValidReservation(incoming())
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(reservationId)
+        && isValidReservation(incoming())
+        && incoming().referenceCode == existing().referenceCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'notes', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(reservationId);
+    }
+
+    // RBAC & Ownership Handover Registry (keyed by lowercase email)
+    match /adminsByEmail/{emailKey} {
+      allow get: if isVerifiedEmail()
+        && isValidEmailKey(emailKey)
+        && (emailKey == request.auth.token.email.lower() || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidEmailKey(emailKey)
+        && isValidAdminMember(incoming())
+        && incoming().email.lower() == emailKey
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidEmailKey(emailKey)
+        && isValidAdminMember(incoming())
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'role', 'addedByEmail', 'updatedAt'
+        ]);
+      allow delete: if isAdmin()
+        && isValidEmailKey(emailKey)
+        && emailKey != request.auth.token.email.lower();
+    }
+
+    // Registration access requests for Owner Handover approval
+    match /accessRequests/{userId} {
+      allow get: if isValidId(userId) && ((isSignedIn() && request.auth.uid == userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedEmail()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidAccessRequest(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().email.lower() == request.auth.token.email.lower()
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(userId)
+        && isValidAccessRequest(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(userId) && (isAdmin() || (isSignedIn() && request.auth.uid == userId));
+    }
+  }
+}

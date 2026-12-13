@@ -1,0 +1,6 @@
+{
+  "name": "Red Square Villas",
+  "description": "Red Square Villas along Kangundo Road, Nairobi — 24/7 restaurant, nyama choma grill, 3rd floor skybar, VIP lounges, live music nights, and boutique accommodation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

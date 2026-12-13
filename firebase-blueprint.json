@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "VenueSettings": {
+      "title": "VenueSettings",
+      "description": "Public hospitality venue configuration, contact details, hours, and primary owner record for Red Square Villas.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "shortTagline": { "type": "string", "maxLength": 160 },
+        "heroTitle": { "type": "string", "maxLength": 140 },
+        "heroSubtitle": { "type": "string", "maxLength": 500 },
+        "addressLine": { "type": "string", "maxLength": 120 },
+        "landmarkLine": { "type": "string", "maxLength": 200 },
+        "hoursSummary": { "type": "string", "maxLength": 120 },
+        "primaryPhoneDisplay": { "type": "string", "maxLength": 30 },
+        "secondaryPhoneDisplay": { "type": "string", "maxLength": 30 },
+        "googleRating": { "type": "string", "maxLength": 10 },
+        "googleReviewCount": { "type": "string", "maxLength": 20 },
+        "primaryOwnerEmail": { "type": "string", "maxLength": 128 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "shortTagline",
+        "heroTitle",
+        "heroSubtitle",
+        "addressLine",
+        "landmarkLine",
+        "hoursSummary",
+        "primaryPhoneDisplay",
+        "secondaryPhoneDisplay",
+        "primaryOwnerEmail",
+        "updatedAt"
+      ]
+    },
+    "DiningItem": {
+      "title": "DiningItem",
+      "description": "Menu offering for the Nyama Choma grill, kitchen platters, or bar drinks.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "enum": ["choma", "kitchen", "drinks"] },
+        "categoryLabel": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 400 },
+        "servingNote": { "type": "string", "maxLength": 120 },
+        "priceKes": { "type": "number" },
+        "available": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "category",
+        "categoryLabel",
+        "description",
+        "servingNote",
+        "available",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NightlifeEvent": {
+      "title": "NightlifeEvent",
+      "description": "Skybar, Rhumba, DJ, and live football watch party schedule item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 100 },
+        "tag": { "type": "string", "enum": ["rhumba", "dj", "sports"] },
+        "tagLabel": { "type": "string", "maxLength": 40 },
+        "cadence": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "space": { "type": "string", "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "tag",
+        "tagLabel",
+        "cadence",
+        "description",
+        "space",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomTier": {
+      "title": "RoomTier",
+      "description": "Hotel accommodation tier with nightly rate and availability.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "occupancy": { "type": "string", "maxLength": 80 },
+        "nightlyRateKes": { "type": "number" },
+        "availableRooms": { "type": "number" },
+        "highlights": { "type": "array", "description": "Up to 6 bullet highlights" },
+        "description": { "type": "string", "maxLength": 400 },
+        "checkInNote": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "occupancy",
+        "nightlyRateKes",
+        "availableRooms",
+        "highlights",
+        "description",
+        "checkInNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Guest table, VIP lounge, or villa room reservation inquiry containing PII.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "maxLength": 24, "pattern": "^RSV-[0-9A-Z]{4,10}$" },
+        "kind": { "type": "string", "enum": ["table", "room"] },
+        "fullName": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "checkInDate": { "type": "string", "maxLength": 20 },
+        "checkOutDate": { "type": "string", "maxLength": 20 },
+        "arrivalTime": { "type": "string", "maxLength": 20 },
+        "guests": { "type": "string", "maxLength": 20 },
+        "subject": { "type": "string", "maxLength": 140 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "seated_or_checked_in", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceCode",
+        "kind",
+        "fullName",
+        "phone",
+        "checkInDate",
+        "guests",
+        "subject",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized venue owner or manager authorized by verified Google email for admin portal access and ownership handover.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["owner", "manager"] },
+        "addedByEmail": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "email",
+        "displayName",
+        "role",
+        "addedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccessRequest": {
+      "title": "AccessRequest",
+      "description": "Pending owner or staff registration request submitted by a newly registered user awaiting approval.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "requestedRole": { "type": "string", "enum": ["owner", "manager"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "fullName",
+        "requestedRole",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/venueSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/VenueSettings" },
+      "description": "Publicly readable venue configuration and primary owner metadata; admin-only writes."
+    },
+    "/diningItems/{itemId}": {
+      "schema": { "$ref": "#/entities/DiningItem" },
+      "description": "Publicly readable restaurant and bar offerings; admin-only writes."
+    },
+    "/nightlifeEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/NightlifeEvent" },
+      "description": "Publicly readable skybar and nightlife schedule; admin-only writes."
+    },
+    "/roomTiers/{roomId}": {
+      "schema": { "$ref": "#/entities/RoomTier" },
+      "description": "Publicly readable room tiers and nightly rates; admin-only writes."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Private guest booking inquiries; public create with status='pending', admin-only read/update/delete."
+    },
+    "/adminsByEmail/{emailKey}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized owner and manager registry keyed by lowercase email for seamless Google Sign-In handover."
+    },
+    "/accessRequests/{userId}": {
+      "schema": { "$ref": "#/entities/AccessRequest" },
+      "description": "Registration access requests submitted by newly registered accounts for owner approval."
+    }
+  }
+}
